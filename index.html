@@ -58,6 +58,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <body>
 <div class="app">
 <header>
+ <div id="todayDate" style="color:#ffd477;font-size:14px;margin-bottom:12px"></div>
+<div id="weekDate" style="color:#bcb2cb;font-size:12px;margin-bottom:15px"></div>
  <div class="logo">🏡⚔️</div>
  <h1>YAR FIGHT</h1>
  <div class="subtitle">برنامه‌ریز خانه | نبرد قهرمانان</div>
@@ -288,7 +290,34 @@ function updateProgress(tasks){
  const percent=tasks.length?Math.round(done/tasks.length*100):0;
  document.getElementById("progressBar").style.width=percent+"%";
  document.getElementById("progressText").textContent=fa(done)+" از "+fa(tasks.length)+" مأموریت انجام شده · "+fa(percent)+"٪";
+}function showPersianDate(){
+ const today=new Date();
+ const formatter=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ });
+
+ document.getElementById("todayDate").textContent=
+ "📅 امروز: "+formatter.format(today);
+
+ const diff=(today.getDay()+1)%7;
+ const saturday=new Date(today);
+ saturday.setDate(today.getDate()-diff);
+
+ const friday=new Date(saturday);
+ friday.setDate(saturday.getDate()+6);
+
+ const fmt=d=>new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+  day:"numeric",month:"long",year:"numeric"
+ }).format(d);
+
+ document.getElementById("weekDate").textContent=
+ "🗓️ هفته جاری: "+fmt(saturday)+" تا "+fmt(friday);
 }
+
+showPersianDate();
 
 function renderHistory(){
  const box=document.getElementById("history");
