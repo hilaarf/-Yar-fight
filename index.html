@@ -2,301 +2,300 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#201b38">
-<title>Yar Fight | نبرد قهرمانان خانه</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211b35">
+<title>Yar Fight |  / برنامه‌ریز خانه</title>
 
 <style>
+:root{
+ --bg:#171426;--panel:#252039;--card:#302944;--border:#443957;
+ --gold:#ffd477;--pink:#f5a8c8;--green:#9cdeb7;
+ --text:#fff9f0;--muted:#bcb2cb;
+}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#17142b;
- color:#fff;
- padding:18px;
-}
-.container{max-width:850px;margin:auto}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;padding:15px}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:950px;margin:auto}
 header{text-align:center;padding:20px 5px}
-.logo{font-size:38px}
-h1{margin:8px 0;color:#ffd76b;font-size:30px}
-.subtitle{color:#c6c0dc;font-size:13px}
-.card{
- background:#26213e;
- border:1px solid #40385f;
- border-radius:20px;
- padding:18px;
- margin:16px 0;
-}
-.players{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.player{
- text-align:center;
- background:#332b50;
- border-radius:16px;
- padding:15px 8px;
-}
-.avatar{font-size:35px}
-.player h3{margin:8px 0}
-.score{font-size:27px;color:#ffd76b;font-weight:bold}
-.label{font-size:12px;color:#c9c3dc}
-.progress{
- height:9px;
- background:#514968;
- border-radius:20px;
- overflow:hidden;
- margin-top:12px;
-}
-.progress div{
- height:100%;
- background:#ffd76b;
- width:0%;
-}
-.week{
- text-align:center;
- color:#d5cdec;
- font-size:13px;
- line-height:2;
-}
-.tabs{
- display:flex;
- gap:8px;
- overflow-x:auto;
- margin:18px 0;
-}
-.tabs button{
- flex:1;
- min-width:100px;
- border:0;
- border-radius:12px;
- padding:13px 8px;
- background:#332d4d;
- color:white;
- font-size:13px;
- cursor:pointer;
-}
-.tabs button.active{
- background:#ffd76b;
- color:#241d37;
- font-weight:bold;
-}
-.task{
- display:flex;
- align-items:center;
- gap:12px;
- background:#332d4d;
- padding:14px;
- border-radius:13px;
- margin:10px 0;
-}
-.task input{
- width:22px;
- height:22px;
- accent-color:#ffd76b;
-}
-.task-info{flex:1}
-.task-name{font-size:14px;line-height:1.8}
-.points{font-size:12px;color:#ffd76b;white-space:nowrap}
-.task.done{opacity:.55}
+.logo{font-size:40px}
+h1{color:var(--gold);margin:8px 0}
+.subtitle{color:var(--muted);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:17px;margin:14px 0}
+h2{font-size:17px;color:var(--gold);margin:0 0 15px}
+h3{font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player{text-align:center;padding:14px 5px;background:var(--card);border-radius:15px}
+.avatar{font-size:30px}
+.score{font-size:26px;color:var(--gold);font-weight:bold}
+.tabs,.days{display:flex;gap:7px;overflow-x:auto;padding-bottom:7px}
+.tabs button,.days button{border:0;background:var(--card);color:white;border-radius:12px;padding:12px 14px;white-space:nowrap}
+.tabs button.active,.days button.active{background:var(--gold);color:#211b35;font-weight:bold}
+.day-progress{height:9px;background:#49415b;border-radius:20px;overflow:hidden;margin:12px 0}
+.day-progress div{height:100%;width:0;background:var(--green);transition:.2s}
+.task{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid transparent;border-radius:13px;padding:12px;margin:8px 0}
+.task input{width:21px;height:21px;accent-color:var(--green)}
+.task-main{flex:1;min-width:0}
+.task-name{font-size:13px;line-height:1.9}
+.task-meta{font-size:11px;color:var(--muted)}
+.task.done{opacity:.6;border-color:#719b81}
 .task.done .task-name{text-decoration:line-through}
-.task.done .points{color:#9fe0b0}
-.section-title{color:#ffd76b;font-size:17px}
-.winner{
- text-align:center;
- padding:20px;
- color:#ffd76b;
- font-size:17px;
-}
-.history-item{
- background:#332d4d;
- padding:12px;
- border-radius:12px;
- margin-top:8px;
- font-size:13px;
-}
-footer{text-align:center;color:#8f88a8;font-size:11px;padding:25px}
-@media(max-width:450px){
- body{padding:10px}
- h1{font-size:25px}
- .card{padding:13px}
- .players{gap:8px}
- .player{padding:12px 5px}
-}
+.task.done input{opacity:.5}
+.task-points{font-size:11px;color:var(--gold);white-space:nowrap}
+.task-owner{font-size:11px;color:var(--green);margin-top:4px}
+.section-label{color:var(--pink);font-size:13px;margin:20px 0 8px}
+input[type=text],input[type=number]{background:#171426;border:1px solid var(--border);color:white;border-radius:10px;padding:12px;min-width:0}
+.add-row{display:flex;gap:8px;margin-top:12px}
+.add-row input{flex:1;width:50%}
+.primary{background:var(--gold);color:#211b35;border:0;border-radius:11px;padding:12px 16px;font-weight:bold}
+.secondary{background:var(--card);color:white;border:1px solid var(--border);border-radius:11px;padding:10px 14px}
+.history{background:var(--card);border-radius:12px;padding:12px;margin:8px 0;font-size:12px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:500px){body{padding:9px}.panel{padding:13px}.task{padding:10px}}
 </style>
 </head>
-
 <body>
-<div class="container">
-
+<div class="app">
 <header>
- <div class="logo">⚔️🏆</div>
+ <div class="logo">🏡⚔️</div>
  <h1>YAR FIGHT</h1>
- <div class="subtitle">نبرد قهرمانان خانه | هر کار، یک امتیاز!</div>
+ <div class="subtitle">برنامه‌ریز خانه | نبرد قهرمانان</div>
 </header>
 
-<div class="card">
- <div class="week">
-  🏁 مسابقه هفتگی
-  <br>
-  از شنبه تا جمعه
- </div>
-
+<section class="panel">
+ <h2>🏆 جدول رقابت هفتگی</h2>
  <div class="players">
   <div class="player">
    <div class="avatar">👑</div>
-   <h3 id="name1">بازیکن اول</h3>
+   <div id="player1">بازیکن اول</div>
    <div class="score" id="score1">۰</div>
-   <div class="label">امتیاز این هفته</div>
-   <div class="progress"><div id="bar1"></div></div>
+   <div class="small">امتیاز این هفته</div>
   </div>
-
   <div class="player">
    <div class="avatar">🦸</div>
-   <h3 id="name2">بازیکن دوم</h3>
+   <div id="player2">بازیکن دوم</div>
    <div class="score" id="score2">۰</div>
-   <div class="label">امتیاز این هفته</div>
-   <div class="progress"><div id="bar2"></div></div>
+   <div class="small">امتیاز این هفته</div>
   </div>
  </div>
-</div>
+ <p class="small" id="leader" style="text-align:center;margin-top:15px">مسابقه در انتظار شروع است.</p>
+</section>
 
-<div class="card">
- <div class="section-title">🎯 مأموریت‌های خانه</div>
+<section class="panel">
+ <h2>🗓️ برنامه هفتگی</h2>
+ <div class="days" id="days"></div>
+ <div class="day-progress"><div id="progressBar"></div></div>
+ <div class="small" id="progressText">۰٪ از برنامه انجام شده</div>
+</section>
 
+<section class="panel">
+ <h2>📋 فهرست مأموریت‌ها</h2>
  <div class="tabs">
-  <button class="active" onclick="showTab('daily',this)">🌞 روزانه</button>
-  <button onclick="showTab('weekly',this)">📅 هفتگی</button>
-  <button onclick="showTab('periodic',this)">🧹 دوره‌ای</button>
+  <button class="active" data-tab="daily">🌞 روزانه</button>
+  <button data-tab="weekly">📅 هفتگی</button>
+  <button data-tab="periodic">🧹 دوره‌ای</button>
  </div>
+ <div id="taskList"></div>
+</section>
 
- <div id="tasks"></div>
-</div>
-
-<div class="card">
- <div class="winner" id="winner">
-  🏆 هنوز مسابقه شروع نشده!
+<section class="panel">
+ <h2>🎲 مأموریت پیش‌بینی‌نشده</h2>
+ <p class="small">کارهای خارج از برنامه را برای روز انتخاب‌شده اضافه کن.</p>
+ <div class="add-row">
+  <input id="customTask" type="text" placeholder="نام کار جدید">
+  <input id="customPoints" type="number" min="1" max="100" value="5" style="width:75px">
+  <button class="primary" id="addCustom">افزودن</button>
  </div>
-</div>
+ <div id="customList"></div>
+</section>
 
-<div class="card">
- <div class="section-title">📜 قهرمانان هفته‌های گذشته</div>
- <div id="history">
-  <div class="history-item">هنوز برنده‌ای ثبت نشده است.</div>
- </div>
-</div>
-
-<footer>
- YAR FIGHT ⚔️ HOUSE CHAMPIONS
-</footer>
-
+<section class="panel">
+ <h2>📜 تاریخچه مسابقه</h2>
+ <div id="history" class="small">هنوز مسابقه‌ای ثبت نشده است.</div>
+</section>
+<footer>YAR FIGHT · خانه‌ای مرتب، رقابتی شیرین</footer>
 </div>
 
 <script>
-const data={
- daily:[
-  {name:"مرتب کردن تخت",points:5},
-  {name:"جمع کردن لباس‌های پراکنده",points:5},
-  {name:"مرتب کردن اتاق خواب",points:5},
-  {name:"مرتب کردن مبل و کوسن‌ها",points:5},
-  {name:"شستن ظرف‌های ناهار",points:5},
-  {name:"تمیز کردن اجاق گاز",points:5},
-  {name:"تمیز کردن میز غذاخوری",points:5},
-  {name:"جمع کردن زباله‌ی خیس",points:5},
-  {name:"مرتب کردن آشپزخانه قبل از خواب",points:5}
- ],
- weekly:[
-  {name:"جاروبرقی کشیدن خانه",points:15},
-  {name:"شستن کتری و سماور",points:15},
-  {name:"تمیز کردن دستگیره‌ها و کلیدها",points:15},
-  {name:"تعویض ملحفه‌ها و روبالشی‌ها",points:15},
-  {name:"گردگیری سطوح",points:15},
-  {name:"تمیز کردن مایکروویو",points:15},
-  {name:"بررسی و مرتب کردن یخچال",points:15},
-  {name:"تمیز کردن سرویس بهداشتی",points:15},
-  {name:"شستن لباس‌ها در صورت نیاز",points:15},
-  {name:"جمع کردن جا رختی",points:15},
-  {name:"خرید نان در صورت نیاز",points:15}
- ],
- periodic:[
-  {name:"شستن سطل‌های زباله",points:25},
-  {name:"تمیز کردن هود و فیلتر آن",points:25},
-  {name:"تمیز کردن زیر مبل‌ها و تخت",points:25},
-  {name:"شستن پادری‌ها و زیرپایی‌ها",points:25},
-  {name:"تمیز کردن ریل پنجره‌ها",points:25},
-  {name:"تمیز کردن داخل کابینت‌ها",points:25},
-  {name:"شستن پنجره‌ها و شیشه‌ها",points:25},
-  {name:"تمیز کردن ماشین لباس‌شویی",points:25},
-  {name:"تمیز کردن فیلتر جاروبرقی",points:25},
-  {name:"مرتب کردن کمد لباس‌ها",points:25}
- ]
-};
+const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
 
-let scores=[0,0];
-let current='daily';
+const daily=[
+ {section:"🌅 صبح",tasks:[
+ "آماده کردن صبحانه","مرتب کردن تخت","جمع کردن لباس‌های پراکنده",
+ "مرتب کردن اتاق خواب","بستن در اتاق خواب تا شب",
+ "بردن زباله خیس شب قبل به بیرون",
+ "باز گذاشتن پنجره‌ها به مدت ۱۰ تا ۱۵ دقیقه","مرتب کردن مبل و کوسن‌ها"
+ ]},
+ {section:"🍳 آشپزی و آماده‌سازی ناهار",tasks:[
+ "آماده کردن مواد اولیه غذا","ریختن زباله‌های آشپزی داخل کیسه",
+ "برگرداندن وسایل به جای خودشان","شستن ظرف‌ها حین آشپزی",
+ "قرار دادن غذای باقی‌مانده در یخچال","پختن ناهار",
+ "تمیز کردن اجاق گاز","تمیز کردن کانتر و سطح کابینت‌ها"
+ ]},
+ {section:"🍽️ بعد از ناهار",tasks:[
+ "شستن سینک ظرف‌شویی","خشک کردن اطراف سینک",
+ "شستن و آویزان کردن دستمال‌های آشپزخانه",
+ "خلوت کردن کانتر و جزیره آشپزخانه",
+ "جمع کردن مایع ظرف‌شویی و اسفنج","تمیز کردن میز غذاخوری",
+ "جارو کردن خرده‌های غذا از کف آشپزخانه"
+ ]},
+ {section:"🌙 قبل از خواب",tasks:[
+ "خالی کردن سینک","شستن ظرف‌های شب",
+ "خالی کردن کتری و قوری در صورت نیاز",
+ "شستن و آویزان کردن دستمال‌ها",
+ "جمع کردن زباله‌های خیس و بستن کیسه",
+ "تعویض کیسه سطل زباله در صورت نیاز",
+ "مرتب کردن پذیرایی و کوسن‌ها","جمع کردن وسایل پراکنده",
+ "مرتب کردن میز غذاخوری","بررسی شیر آب و گاز",
+ "خاموش کردن چراغ‌ها و وسایل برقی غیرضروری",
+ "آماده کردن وسایل موردنیاز صبح روز بعد"
+ ]}
+];
 
-function showTab(tab,button){
- current=tab;
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- render();
+const weekly=[
+ ["جاروبرقی کشیدن کل خانه و لبه‌های پنجره","شستن کتری و سماور","جمع کردن جا رختی"],
+ ["تمیز کردن چارچوب درها","تمیز کردن کلیدها و پریزها","تمیز کردن دستگیره‌ها","تمیز کردن آینه‌ها","خرید نان در صورت نیاز"],
+ ["مرتب کردن اتاق‌ها","تعویض ملحفه‌ها و روبالشی‌ها","گردگیری میزها و سطوح","مرتب کردن لباس‌ها","شستن لباس‌ها در صورت نیاز"],
+ ["تمیز کردن مایکروویو","تمیز کردن دستگیره‌های کابینت","جمع کردن جا رختی"],
+ ["بررسی مواد غذایی یخچال","دور ریختن مواد غذایی خراب","تمیز کردن طبقات و کشوهای کثیف یخچال","تمیز کردن در و دستگیره یخچال"],
+ ["تمیز کردن سرویس بهداشتی و حمام","تمیز کردن روشویی و شیرآلات","تمیز کردن آینه سرویس بهداشتی","تمیز کردن سرخ‌کن بدون روغن","شستن زیرپایی حمام در صورت نیاز","شستن لباس‌ها در صورت نیاز","خرید نان در صورت نیاز"],
+ ["انجام کارهای عقب‌مانده در صورت نیاز","استراحت و رسیدگی به خود"]
+];
+
+const periodic=[
+ {section:"هر دو هفته یک‌بار",tasks:[
+ "شستن سطل‌های زباله","تمیز کردن هود و فیلتر آن",
+ "تمیز کردن زیر مبل‌ها و تخت","شستن پادری‌ها و زیرپایی‌ها",
+ "تمیز کردن ریل و شیار پنجره‌ها",
+ "تمیز کردن و مرتب کردن کابینت مواد غذایی"
+ ]},
+ {section:"ماهی یک‌بار",tasks:[
+ "شستن قوری، قندان، نمکدان و پارچ آب",
+ "تمیز کردن داخل کابینت‌ها","شستن پنجره‌ها و شیشه‌ها",
+ "شستن پرده‌ها در صورت نیاز","تمیز کردن ماشین لباس‌شویی",
+ "تمیز کردن فیلتر جاروبرقی","پاک کردن لکه‌های دیوار",
+ "مرتب کردن کمد لباس‌ها",
+ "تمیز کردن پشت وسایل برقی قابل‌جابه‌جایی"
+ ]}
+];
+
+const storeKey="yarFightV2";
+let saved=JSON.parse(localStorage.getItem(storeKey)||"null");
+let state=saved||{names:["بازیکن اول","بازیکن دوم"],day:0,tab:"daily",records:{},custom:{},history:[]};
+
+function save(){localStorage.setItem(storeKey,JSON.stringify(state))}
+function weekId(){
+ const now=new Date(),diff=(now.getDay()+1)%7,start=new Date(now);
+ start.setDate(now.getDate()-diff);
+ return start.toISOString().slice(0,10);
+}
+function dateId(){return new Date().toISOString().slice(0,10)}
+function key(type,index,sub=0){return weekId()+"_"+type+"_"+state.day+"_"+index+"_"+sub}
+function fa(n){return Number(n).toLocaleString("fa-IR")}
+
+function allTasks(){
+ let list=[];
+ if(state.tab==="daily"){
+  daily.forEach((s,i)=>s.tasks.forEach((name,j)=>list.push({name,points:5,key:key("d",i,j),section:s.section})));
+ }else if(state.tab==="weekly"){
+  weekly[state.day].forEach((name,j)=>list.push({name,points:15,key:key("w",j),section:"برنامه "+days[state.day]}));
+ }else{
+  periodic.forEach((s,i)=>s.tasks.forEach((name,j)=>list.push({name,points:25,key:key("p",i,j),section:s.section})));
+ }
+ return list;
 }
 
 function render(){
- const box=document.getElementById('tasks');
- box.innerHTML='';
+ document.getElementById("days").innerHTML=days.map((d,i)=>`<button class="${state.day===i?"active":""}" data-day="${i}">${d}</button>`).join("");
+ document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{state.day=Number(b.dataset.day);save();render()});
+ document.querySelectorAll("[data-tab]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===state.tab);
+  b.onclick=()=>{state.tab=b.dataset.tab;save();render()};
+ });
+ renderTasks();renderCustom();renderScores();renderHistory();
+}
 
- data[current].forEach((task,index)=>{
-  const div=document.createElement('div');
-  div.className='task';
-  div.innerHTML=`
-   <input type="checkbox" aria-label="ثبت انجام کار">
-   <div class="task-info">
-    <div class="task-name">${task.name}</div>
-   </div>
-   <div class="points">+${task.points} امتیاز</div>
-  `;
-
-  const checkbox=div.querySelector('input');
-  checkbox.addEventListener('change',()=>{
-   const player=prompt('این کار را کدام بازیکن انجام داده؟ عدد ۱ یا ۲ را وارد کن:');
-   if(player!=='1' && player!=='2'){
-    checkbox.checked=false;
-    return;
-   }
-
-   scores[Number(player)-1]+=task.points;
-   checkbox.disabled=true;
-   div.classList.add('done');
-   updateScores();
+function renderTasks(){
+ const box=document.getElementById("taskList");box.innerHTML="";
+ const tasks=allTasks(),groups={};
+ tasks.forEach(t=>{if(!groups[t.section])groups[t.section]=[];groups[t.section].push(t)});
+ Object.keys(groups).forEach(section=>{
+  const title=document.createElement("div");title.className="section-label";title.textContent=section;box.appendChild(title);
+  groups[section].forEach(t=>{
+   const rec=state.records[t.key],done=!!rec,div=document.createElement("div");
+   div.className="task"+(done?" done":"");
+   div.innerHTML=`<input type="checkbox" ${done?"checked disabled":""}><div class="task-main"><div class="task-name"></div><div class="task-owner">${done?"انجام‌شده توسط "+state.names[rec.player]:"در انتظار انجام"}</div></div><div class="task-points">+${fa(t.points)}</div>`;
+   div.querySelector(".task-name").textContent=t.name;
+   div.querySelector("input").onchange=()=>{if(!state.records[t.key])choosePlayer(t)};
+   box.appendChild(div);
   });
+ });
+ updateProgress(tasks);
+}
 
+function choosePlayer(task){
+ const answer=prompt("چه کسی این کار را انجام داده؟\n۱ برای "+state.names[0]+"\n۲ برای "+state.names[1]);
+ if(answer!=="1"&&answer!=="2"){render();return}
+ if(state.records[task.key]){render();return}
+ state.records[task.key]={player:Number(answer)-1,points:task.points,name:task.name,date:dateId()};
+ save();render();
+}
+
+function renderCustom(){
+ const box=document.getElementById("customList");box.innerHTML="";
+ const list=state.custom[dateId()]||[];
+ list.forEach((t,i)=>{
+  const div=document.createElement("div");div.className="task"+(t.player!==null?" done":"");
+  div.innerHTML=`<input type="checkbox" ${t.player!==null?"checked disabled":""}><div class="task-main"><div class="task-name"></div><div class="task-owner">${t.player===null?"در انتظار انجام":"انجام‌شده توسط "+state.names[t.player]}</div></div><div class="task-points">+${fa(t.points)}</div>`;
+  div.querySelector(".task-name").textContent=t.name;
+  div.querySelector("input").onchange=()=>{
+   const p=prompt("۱ یا ۲؟");
+   if(p!=="1"&&p!=="2")return renderCustom();
+   if(t.player!==null)return;
+   t.player=Number(p)-1;
+   state.records["custom_"+dateId()+"_"+i]={player:t.player,points:t.points,name:t.name,date:dateId()};
+   save();render();
+  };
   box.appendChild(div);
  });
 }
 
-function updateScores(){
- document.getElementById('score1').textContent=scores[0].toLocaleString('fa-IR');
- document.getElementById('score2').textContent=scores[1].toLocaleString('fa-IR');
+document.getElementById("addCustom").onclick=()=>{
+ const name=document.getElementById("customTask").value.trim();
+ const points=Number(document.getElementById("customPoints").value);
+ if(!name||!Number.isInteger(points)||points<1||points>100){alert("نام کار و امتیاز معتبر وارد کن.");return}
+ if(!state.custom[dateId()])state.custom[dateId()]=[];
+ state.custom[dateId()].push({name,points,player:null});
+ document.getElementById("customTask").value="";save();render();
+};
 
- const max=Math.max(scores[0],scores[1],1);
- document.getElementById('bar1').style.width=(scores[0]/max*100)+'%';
- document.getElementById('bar2').style.width=(scores[1]/max*100)+'%';
-
- const winner=document.getElementById('winner');
- if(scores[0]===scores[1]){
-  winner.textContent='⚔️ رقابت نزدیک و مساوی است!';
- }else{
-  winner.textContent=scores[0]>scores[1]
-   ?'👑 بازیکن اول فعلاً پیشتاز است!'
-   :'👑 بازیکن دوم فعلاً پیشتاز است!';
- }
+function renderScores(){
+ let scores=[0,0];
+ Object.values(state.records).forEach(r=>{
+  if(r.date&&r.date.slice(0,4)!==dateId().slice(0,4))return;
+  scores[r.player]+=r.points;
+ });
+ document.getElementById("player1").textContent=state.names[0];
+ document.getElementById("player2").textContent=state.names[1];
+ document.getElementById("score1").textContent=fa(scores[0]);
+ document.getElementById("score2").textContent=fa(scores[1]);
+ document.getElementById("leader").textContent=scores[0]===scores[1]?"⚔️ رقابت مساوی است":scores[0]>scores[1]?"👑 "+state.names[0]+" پیشتاز است":"👑 "+state.names[1]+" پیشتاز است";
 }
 
-render();
-updateScores();
-</script>
+function updateProgress(tasks){
+ const done=tasks.filter(t=>state.records[t.key]).length;
+ const percent=tasks.length?Math.round(done/tasks.length*100):0;
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=fa(done)+" از "+fa(tasks.length)+" مأموریت انجام شده · "+fa(percent)+"٪";
+}
 
+function renderHistory(){
+ const box=document.getElementById("history");
+ box.innerHTML=state.history.length?"":"هنوز مسابقه‌ای ثبت نشده است.";
+ state.history.forEach(h=>{const div=document.createElement("div");div.className="history";div.textContent=h;box.appendChild(div)});
+}
+render();
+</script>
 </body>
 </html>
