@@ -184,7 +184,18 @@ const periodic=[
 
 const storeKey="yarFightV2";
 let saved=JSON.parse(localStorage.getItem(storeKey)||"null");
-let state=saved||{names:["بازیکن اول","بازیکن دوم"],day:0,tab:"daily",records:{},custom:{},history:[]};
+let state=saved||{
+ names:["حدیث","محمد"],
+ day:0,
+ tab:"daily",
+ records:{},
+ custom:{},
+ history:[]
+};
+
+if(state.names[0]==="بازیکن اول") state.names[0]="حدیث";
+if(state.names[1]==="بازیکن دوم") state.names[1]="محمد";
+save();
 
 function save(){localStorage.setItem(storeKey,JSON.stringify(state))}
 function weekId(){
