@@ -74,7 +74,31 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 <div id="toast"></div>
 <div id="celebration"><div class="celebrate-box"><div class="celebrate-icon" id="celebrateIcon">👑</div><div class="celebrate-title" id="celebrateTitle"></div><div id="celebrateText"></div><p style="margin-top:24px"><button class="primary" id="closeCelebration">ادامه بازی</button></p></div></div>
 
-<script>
+<script type="module">
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  onSnapshot,
+  runTransaction,
+  collection
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBcx23tbkAW5D695xwSY47hDSqETK-j6Bk",
+  authDomain: "yar-fight.firebaseapp.com",
+  projectId: "yar-fight",
+  storageBucket: "yar-fight.firebasestorage.app",
+  messagingSenderId: "112123754186",
+  appId: "1:112123754186:web:3af9001515baa84c146633",
+  measurementId: "G-7RFP77RBP6"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
 "use strict";
 const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
 /* فهرست کامل کارهای روزانه */
@@ -99,11 +123,28 @@ const biweekly=["شستن سطل‌های زباله","تمیز کردن هود 
 const monthly=["شستن قوری، قندان، نمکدان و پارچ آب","تمیز کردن داخل کابینت‌ها","شستن پنجره‌ها و شیشه‌ها","شستن پرده‌ها در صورت نیاز","تمیز کردن ماشین لباس‌شویی","تمیز کردن فیلتر جاروبرقی","پاک کردن لکه‌های دیوار","مرتب کردن کمد لباس‌ها","تمیز کردن پشت وسایل برقی قابل‌جابه‌جایی"];
 const specialPool=["یک کار عقب‌افتاده را به پایان برسانید","یک بخش کوچک از خانه را برق بیندازید","بدون یادآوری یک کار مفید انجام دهید","برای آسایش قهرمان دیگر یک کار اضافه انجام دهید"];
 const STORE="yarFightV2";
+ const sharedRef = doc(db, "yarfight", "sharedState");
+
+let isRemoteUpdate = false;
+let isFirebaseReady = false;
+let unsubscribeFirebase = null;
 let state;try{state=JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){state=null}
 if(!state)state={names:["حدیث","محمد"],day:0,tab:"daily",records:{},custom:{},history:[],boost:{0:0,1:0},special:{}};
 state.names=state.names||["حدیث","محمد"];state.records=state.records||{};state.custom=state.custom||{};state.history=state.history||[];state.boost=state.boost||{0:0,1:0};state.special=state.special||{};
 if(state.names[0]==="بازیکن اول")state.names[0]="حدیث";if(state.names[1]==="بازیکن دوم")state.names[1]="محمد";
-function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+function save(){
+  localStorage.setItem(STORE,JSON.stringify(state));
+
+  if(!isFirebaseReady || isRemoteUpdate) return;
+
+  setDoc(sharedRef, {
+    state: state,
+    updatedAt: Date.now()
+  }).catch(error => {
+    console.error("Firebase save error:", error);
+    toast("ذخیره در فضای ابری ناموفق بود!");
+  });
+}
 function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
 function weekStart(d=new Date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+1)%7));return localDate(x)}
 function weekId(){return weekStart()}
