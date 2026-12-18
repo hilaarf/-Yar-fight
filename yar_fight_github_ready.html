@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Yar Fight | نبرد قهرمانان خانه</title>
+<style>
+:root{--bg:#fff8f1;--panel:#fff;--line:#f0dce5;--ink:#392d45;--muted:#81768b;--pink:#f5a8c8;--cherry:#d94b67;--gold:#f3c94f;--blue:#b9defa;--navy:#20395f;--cyan:#a8e3df}
+*{box-sizing:border-box}body{margin:0;padding:10px;background:radial-gradient(circle at 5% 5%,#ffe8f0,transparent 28%),radial-gradient(circle at 95% 15%,#e5f6ff,transparent 28%),var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:980px;margin:auto}header{text-align:center;padding:18px 5px 12px}.logo{font-size:38px}h1{margin:7px 0;color:#965777}.subtitle,.small{color:var(--muted);font-size:12px}
+.panel{background:#ffffffed;border:1px solid var(--line);border-radius:20px;padding:15px;margin:13px 0;box-shadow:0 7px 22px #56314a0c}h2{font-size:17px;color:#965777;margin:0 0 13px}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.player{text-align:center;padding:15px 8px;border-radius:17px;position:relative;overflow:hidden}.hadith{background:linear-gradient(145deg,#fff0f5,#ffe0e8);border:1px solid #f3b4ca}.mohammad{background:linear-gradient(145deg,#eaf5ff,#d8eaff);border:1px solid #9dc9ed}.avatar{font-size:35px}.hero-title{font-size:11px;font-weight:bold;margin:5px 0 8px}.hadith .hero-title{color:#b52f59}.mohammad .hero-title{color:#234d7b}.score{font-size:27px;color:#9b6b27;font-weight:bold}.medal{display:inline-block;background:#fff2cf;color:#795b1e;padding:5px 9px;border-radius:99px;font-size:11px;margin-top:7px}
+.tabs,.days{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px}.tabs button,.days button{border:0;background:#f3eaf5;color:#51465c;border-radius:12px;padding:11px 13px;white-space:nowrap}.tabs button.active,.days button.active{background:var(--gold);color:#493a22;font-weight:bold}
+.day-progress{height:9px;background:#f1e8ed;border-radius:20px;overflow:hidden;margin:12px 0}.day-progress div{height:100%;width:0;background:linear-gradient(90deg,#f6a8c8,#9edfd4);transition:.3s}
+.section-label{color:#b05a83;font-size:13px;margin:18px 0 8px}.task{display:flex;align-items:center;gap:10px;background:#fffafd;border:1px solid #f1e7ed;border-radius:13px;padding:10px;margin:7px 0}.task input{width:21px;height:21px;accent-color:#e98bb1;flex-shrink:0}.task-main{flex:1;min-width:0}.task-name{font-size:13px;line-height:1.9}.task-meta{font-size:11px;color:var(--muted);line-height:1.7}.task-points{font-size:11px;color:#a47726;white-space:nowrap}.task.done{opacity:.62;border-color:#a9d8bd}.task.done .task-name{text-decoration:line-through}
+input[type=text],input[type=number]{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px;min-width:0}.add-row{display:flex;gap:8px;margin-top:10px}.add-row input:first-child{flex:1}.primary{background:var(--gold);color:#493b20;border:0;border-radius:11px;padding:11px 15px;font-weight:bold}.secondary{background:#e8f7f5;color:#315d5a;border:1px solid #c8e9e4;border-radius:11px;padding:10px 13px}.history{background:#fff5f8;border-radius:12px;padding:11px;margin:8px 0;font-size:12px;line-height:1.8}
+#toast{position:fixed;z-index:20;bottom:18px;left:50%;transform:translate(-50%,25px);opacity:0;background:#332a43;color:#fff;padding:12px 17px;border-radius:14px;transition:.3s;max-width:90%;text-align:center;font-size:13px;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+#celebration{position:fixed;inset:0;z-index:30;background:#1b1935ed;color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;opacity:0;pointer-events:none;transition:.3s}#celebration.show{opacity:1;pointer-events:auto}.celebrate-box{max-width:480px}.celebrate-icon{font-size:68px;animation:bounce .8s infinite alternate}.celebrate-title{font-size:24px;color:#ffdc81;margin:14px 0}.spark{position:fixed;z-index:31;pointer-events:none;font-size:23px;animation:floatUp 1.4s ease-out forwards}@keyframes bounce{to{transform:translateY(-10px) rotate(5deg)}}@keyframes floatUp{to{transform:translateY(-140px) rotate(35deg) scale(1.2);opacity:0}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(max-width:520px){body{padding:7px}.panel{padding:12px}.players{gap:8px}.player{padding:12px 5px}.task{padding:9px}.add-row{flex-wrap:wrap}.add-row input:first-child{min-width:65%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div id="todayDate" style="color:#a46b32;font-size:14px;margin-bottom:9px"></div>
+ <div id="weekDate" class="small" style="margin-bottom:12px"></div>
+ <div class="logo">🏡⚔️👑</div><h1>YAR FIGHT</h1>
+ <div class="subtitle">دو قهرمان، یک خانه، یک نبرد شیرین!</div>
+</header>
+
+<section class="panel">
+ <h2>🏆 جدول رقابت هفتگی</h2>
+ <div class="players">
+  <div class="player hadith"><div class="avatar">👑🦇</div><div class="hero-title">ملکه‌ی بت‌وومن · ملکه نگهبان خانه</div><div id="player1">حدیث</div><div class="score" id="score1">۰</div><div class="small">امتیاز این هفته</div><div id="medal1" class="medal">🌟 تازه‌قهرمان</div></div>
+  <div class="player mohammad"><div class="avatar">🦇🦸</div><div class="hero-title">شوالیه‌ی بتمن · شوالیه تاریکی خانه</div><div id="player2">محمد</div><div class="score" id="score2">۰</div><div class="small">امتیاز این هفته</div><div id="medal2" class="medal">🌟 تازه‌قهرمان</div></div>
+ </div>
+ <p class="small" id="leader" style="text-align:center;margin:14px 0 8px">مسابقه در انتظار شروع است.</p>
+ <div style="text-align:center"><button class="secondary" id="boostBtn">🎲 فعال‌کردن قدرت شانسی</button> <button class="secondary" id="finalBtn">🏁 اعلام نتیجه جمعه</button></div>
+ <p class="small" id="boostInfo" style="text-align:center"></p>
+</section>
+
+<section class="panel">
+ <h2>🗓️ برنامه هفتگی خانه</h2>
+ <div class="days" id="days"></div>
+ <div class="day-progress"><div id="progressBar"></div></div>
+ <div class="small" id="progressText">۰٪ از برنامه انجام شده</div>
+</section>
+
+<section class="panel">
+ <h2>📋 برنامه و مأموریت‌ها</h2>
+ <div class="tabs">
+  <button class="active" data-tab="daily">🌞 کارهای روزانه</button>
+  <button data-tab="weekly">📅 برنامه هفتگی</button>
+  <button data-tab="biweekly">🧹 هر دو هفته</button>
+  <button data-tab="monthly">🗓️ ماهانه</button>
+  <button data-tab="special">🎁 مأموریت جایزه‌ای</button>
+ </div>
+ <div id="taskList"></div>
+</section>
+
+<section class="panel">
+ <h2>🎲 کارهای پیش‌بینی‌نشده</h2>
+ <p class="small">کارهای خارج از برنامه را برای امروز اضافه کن.</p>
+ <div class="add-row"><input id="customTask" type="text" placeholder="نام کار جدید"><input id="customPoints" type="number" min="1" max="100" value="5" style="width:78px"><button class="primary" id="addCustom">افزودن</button></div>
+ <div id="customList"></div>
+</section>
+
+<section class="panel"><h2>🏅 تالار مدال‌ها</h2><div id="medals" class="small"></div></section>
+<section class="panel"><h2>📜 تاریخچه مسابقه</h2><div id="history" class="small">هنوز مسابقه‌ای ثبت نشده است.</div></section>
+<footer>YAR FIGHT · خانه‌ای مرتب، رقابتی شیرین 🩷</footer>
+</div>
+<div id="toast"></div>
+<div id="celebration"><div class="celebrate-box"><div class="celebrate-icon" id="celebrateIcon">👑</div><div class="celebrate-title" id="celebrateTitle"></div><div id="celebrateText"></div><p style="margin-top:24px"><button class="primary" id="closeCelebration">ادامه بازی</button></p></div></div>
+
+<script>
+"use strict";
+const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+/* فهرست کامل کارهای روزانه */
+const daily=[
+ {section:"🌅 صبح",tasks:["آماده کردن صبحانه","مرتب کردن تخت","جمع کردن لباس‌های پراکنده","مرتب کردن اتاق خواب","بستن در اتاق خواب تا شب","بردن زباله خیس شب قبل به بیرون","باز گذاشتن پنجره‌ها به مدت ۱۰ تا ۱۵ دقیقه","مرتب کردن مبل و کوسن‌ها"]},
+ {section:"🍳 آشپزی و آماده‌سازی ناهار",tasks:["آماده کردن مواد اولیه غذا","ریختن زباله‌های آشپزی داخل کیسه","برگرداندن وسایل به جای خودشان","شستن ظرف‌ها حین آشپزی","قرار دادن غذای باقی‌مانده در یخچال","پختن ناهار","تمیز کردن اجاق گاز","تمیز کردن کانتر و سطح کابینت‌ها"]},
+ {section:"🍽️ بعد از ناهار",tasks:["شستن سینک ظرف‌شویی","خشک کردن اطراف سینک","شستن و آویزان کردن دستمال‌های آشپزخانه","خلوت کردن کانتر و جزیره آشپزخانه","جمع کردن مایع ظرف‌شویی و اسفنج","تمیز کردن میز غذاخوری","جارو کردن خرده‌های غذا از کف آشپزخانه"]},
+ {section:"🌙 قبل از خواب",tasks:["خالی کردن سینک","شستن ظرف‌های شب","خالی کردن کتری و قوری در صورت نیاز","شستن و آویزان کردن دستمال‌ها","جمع کردن زباله‌های خیس و بستن کیسه","تعویض کیسه سطل زباله در صورت نیاز","مرتب کردن پذیرایی و کوسن‌ها","جمع کردن وسایل پراکنده","مرتب کردن میز غذاخوری","بررسی شیر آب و گاز","خاموش کردن چراغ‌ها و وسایل برقی غیرضروری","آماده کردن وسایل موردنیاز صبح روز بعد"]}
+];
+/* برنامه هفتگی به تفکیک روز */
+const weekly=[
+ ["جاروبرقی کشیدن کل خانه و لبه‌های پنجره","شستن کتری و سماور","جمع کردن جا رختی"],
+ ["تمیز کردن چارچوب درها","تمیز کردن کلیدها و پریزها","تمیز کردن دستگیره‌ها","تمیز کردن آینه‌ها","خرید نان در صورت نیاز"],
+ ["مرتب کردن اتاق‌ها","تعویض ملحفه‌ها و روبالشی‌ها","گردگیری میزها و سطوح","مرتب کردن لباس‌ها","شستن لباس‌ها در صورت نیاز"],
+ ["تمیز کردن مایکروویو","تمیز کردن دستگیره‌های کابینت","جمع کردن جا رختی"],
+ ["بررسی مواد غذایی یخچال","دور ریختن مواد غذایی خراب","تمیز کردن طبقات و کشوهای کثیف یخچال","تمیز کردن در و دستگیره یخچال"],
+ ["تمیز کردن سرویس بهداشتی و حمام","تمیز کردن روشویی و شیرآلات","تمیز کردن آینه سرویس بهداشتی","تمیز کردن سرخ‌کن بدون روغن","شستن زیرپایی حمام در صورت نیاز","شستن لباس‌ها در صورت نیاز","خرید نان در صورت نیاز"],
+ ["انجام کارهای عقب‌مانده در صورت نیاز","استراحت و رسیدگی به خود"]
+];
+/* کارهای دوره‌ای */
+const biweekly=["شستن سطل‌های زباله","تمیز کردن هود و فیلتر آن","تمیز کردن زیر مبل‌ها و تخت","شستن پادری‌ها و زیرپایی‌ها","تمیز کردن ریل و شیار پنجره‌ها","تمیز کردن و مرتب کردن کابینت مواد غذایی"];
+const monthly=["شستن قوری، قندان، نمکدان و پارچ آب","تمیز کردن داخل کابینت‌ها","شستن پنجره‌ها و شیشه‌ها","شستن پرده‌ها در صورت نیاز","تمیز کردن ماشین لباس‌شویی","تمیز کردن فیلتر جاروبرقی","پاک کردن لکه‌های دیوار","مرتب کردن کمد لباس‌ها","تمیز کردن پشت وسایل برقی قابل‌جابه‌جایی"];
+const specialPool=["یک کار عقب‌افتاده را به پایان برسانید","یک بخش کوچک از خانه را برق بیندازید","بدون یادآوری یک کار مفید انجام دهید","برای آسایش قهرمان دیگر یک کار اضافه انجام دهید"];
+const STORE="yarFightV2";
+let state;try{state=JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){state=null}
+if(!state)state={names:["حدیث","محمد"],day:0,tab:"daily",records:{},custom:{},history:[],boost:{0:0,1:0},special:{}};
+state.names=state.names||["حدیث","محمد"];state.records=state.records||{};state.custom=state.custom||{};state.history=state.history||[];state.boost=state.boost||{0:0,1:0};state.special=state.special||{};
+if(state.names[0]==="بازیکن اول")state.names[0]="حدیث";if(state.names[1]==="بازیکن دوم")state.names[1]="محمد";
+function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+function localDate(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+function weekStart(d=new Date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+1)%7));return localDate(x)}
+function weekId(){return weekStart()}
+function fa(n){return Number(n).toLocaleString("fa-IR")}
+function dateKey(){return localDate()}
+function biweekId(d=new Date()){const anchor=new Date(2026,0,3),target=new Date(d.getFullYear(),d.getMonth(),d.getDate());return "BW-"+Math.floor((target-anchor)/86400000/14)}
+function monthId(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function taskKey(type,index,sub=0){return weekId()+"_"+type+"_"+state.day+"_"+index+"_"+sub}
+function periodicKey(type,index){return type+"_"+(type==="biweekly"?biweekId() : monthId())+"_"+index}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function burst(player){const symbols=player===0?["💖","✨","👑","🦇","🌟"]:["🦇","⚡","💥","🔷","✨"];for(let i=0;i<12;i++){const s=document.createElement("span");s.className="spark";s.textContent=symbols[i%symbols.length];s.style.left=(7+Math.random()*86)+"%";s.style.top=(58+Math.random()*28)+"%";document.body.appendChild(s);setTimeout(()=>s.remove(),1500)}}
+function celebration(title,text,icon="🏆",player=null){document.getElementById("celebrateTitle").textContent=title;document.getElementById("celebrateText").textContent=text;document.getElementById("celebrateIcon").textContent=icon;document.getElementById("celebration").classList.add("show");if(player!==null)burst(player)}
+document.getElementById("closeCelebration").onclick=()=>document.getElementById("celebration").classList.remove("show");
+function showDates(){const today=new Date(),fmt=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"long",year:"numeric",month:"long",day:"numeric"});document.getElementById("todayDate").textContent="📅 امروز: "+fmt.format(today);const s=new Date(today.getFullYear(),today.getMonth(),today.getDate());s.setDate(s.getDate()-((s.getDay()+1)%7));const f=new Date(s);f.setDate(s.getDate()+6);const f2=d=>new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric",month:"long",year:"numeric"}).format(d);document.getElementById("weekDate").textContent="🗓️ هفته جاری: "+f2(s)+" تا "+f2(f)}
+function makeTasks(){
+ const out=[];
+ if(state.tab==="daily")daily.forEach((g,i)=>g.tasks.forEach((name,j)=>out.push({name,points:5,key:taskKey("d",i,j),section:g.section})));
+ if(state.tab==="weekly")weekly[state.day].forEach((name,j)=>out.push({name,points:15,key:taskKey("w",j),section:"📅 کارهای "+days[state.day]}));
+ if(state.tab==="biweekly")biweekly.forEach((name,i)=>out.push({name,points:25,key:periodicKey("biweekly",i),section:"🧹 هر دو هفته یک‌بار"}));
+ if(state.tab==="monthly")monthly.forEach((name,i)=>out.push({name,points:25,key:periodicKey("monthly",i),section:"🗓️ ماهی یک‌بار"}));
+ if(state.tab==="special"){const today=dateKey(),name=state.special[today]||specialPool[Math.floor(new Date(today).getTime()/86400000)%specialPool.length];out.push({name,points:30,key:"special_"+today,section:"🎁 مأموریت ویژه امروز"});}
+ return out;
+}
+function render(){document.getElementById("days").innerHTML=days.map((d,i)=>`<button class="${state.day===i?"active":""}" data-day="${i}">${d}</button>`).join("");document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{state.day=Number(b.dataset.day);save();render()});document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("active",b.dataset.tab===state.tab);b.onclick=()=>{state.tab=b.dataset.tab;save();render()}});renderTasks();renderCustom();renderScores();renderHistory();renderMedals();document.getElementById("boostInfo").textContent="قدرت ذخیره‌شده: "+state.names.map((n,i)=>n+" · "+(state.boost[i]||0)).join(" | ")}
+function renderTasks(){const box=document.getElementById("taskList");box.innerHTML="";const tasks=makeTasks(),groups={};tasks.forEach(t=>(groups[t.section]??=[]).push(t));Object.entries(groups).forEach(([section,list])=>{const title=document.createElement("div");title.className="section-label";title.textContent=section;box.appendChild(title);list.forEach(t=>{const rec=state.records[t.key],done=!!rec,div=document.createElement("div");div.className="task"+(done?" done":"");div.innerHTML=`<input type="checkbox" ${done?"checked disabled":""}><div class="task-main"><div class="task-name"></div><div class="task-meta">${done?"انجام‌شده توسط "+state.names[rec.player]:"در انتظار انجام"}</div></div><div class="task-points">+${fa(t.points*(done?(rec.multiplier||1):1))}</div>`;div.querySelector(".task-name").textContent=t.name;div.querySelector("input").onchange=()=>{if(!state.records[t.key])choosePlayer(t)};box.appendChild(div)})});updateProgress(tasks)}
+function choosePlayer(task){const a=prompt("چه کسی این مأموریت را انجام داده؟\n۱ برای "+state.names[0]+"\n۲ برای "+state.names[1]);if(a!=="1"&&a!=="2"){render();return}if(state.records[task.key])return;const p=Number(a)-1,m=(state.boost[p]||0)>0?2:1;if(m===2)state.boost[p]--;state.records[task.key]={player:p,points:task.points,multiplier:m,name:task.name,date:dateKey()};save();render();burst(p);toast(m===2?"قدرت ویژه فعال شد؛ امتیاز دوبرابر!":"مأموریت با موفقیت انجام شد!");celebration(p===0?"درخشش ملکه!":"قدرت شوالیه تاریکی!",p===0?"ملکه‌ی بت‌وومن یک مأموریت دیگر را فتح کرد!":"شوالیه‌ی بتمن یک مأموریت دیگر را فتح کرد!",p===0?"👑":"🦇",p)}
+function renderCustom(){const box=document.getElementById("customList");box.innerHTML="";(state.custom[dateKey()]||[]).forEach((t,i)=>{const div=document.createElement("div");div.className="task"+(t.player!==null?" done":"");div.innerHTML=`<input type="checkbox" ${t.player!==null?"checked disabled":""}><div class="task-main"><div class="task-name"></div><div class="task-meta">${t.player===null?"در انتظار انجام":"انجام‌شده توسط "+state.names[t.player]}</div></div><div class="task-points">+${fa(t.points*(t.multiplier||1))}</div>`;div.querySelector(".task-name").textContent=t.name;div.querySelector("input").onchange=()=>{const a=prompt("۱ یا ۲؟");if(a!=="1"&&a!=="2")return renderCustom();if(t.player!==null)return;const p=Number(a)-1,m=(state.boost[p]||0)>0?2:1;if(m===2)state.boost[p]--;t.player=p;t.multiplier=m;state.records["custom_"+dateKey()+"_"+i]={player:p,points:t.points,multiplier:m,name:t.name,date:dateKey()};save();render();burst(p);toast("مأموریت با موفقیت انجام شد!")};box.appendChild(div)})}
+document.getElementById("addCustom").onclick=()=>{const name=document.getElementById("customTask").value.trim(),points=Number(document.getElementById("customPoints").value);if(!name||!Number.isInteger(points)||points<1||points>100){alert("نام کار و امتیاز معتبر وارد کن.");return}if(!state.custom[dateKey()])state.custom[dateKey()]=[];state.custom[dateKey()].push({name,points,player:null});document.getElementById("customTask").value="";save();render()};
+function weekScores(){const s=[0,0],start=weekStart();Object.values(state.records).forEach(r=>{if(r.date&&r.date>=start&&r.date<=dateKey())s[r.player]+=r.points*(r.multiplier||1)});return s}
+function taskCount(p){return Object.values(state.records).filter(r=>r.player===p).length}
+function medalFor(n){return n>=100?"🏆 افسانه‌ای":n>=50?"🥇 طلایی":n>=25?"🥈 نقره‌ای":n>=10?"🥉 برنزی":"🌟 تازه‌قهرمان"}
+function renderScores(){const s=weekScores();document.getElementById("player1").textContent=state.names[0];document.getElementById("player2").textContent=state.names[1];document.getElementById("score1").textContent=fa(s[0]);document.getElementById("score2").textContent=fa(s[1]);document.getElementById("medal1").textContent=medalFor(taskCount(0));document.getElementById("medal2").textContent=medalFor(taskCount(1));document.getElementById("leader").textContent=s[0]===s[1]?"⚔️ رقابت مساوی است":s[0]>s[1]?"👑 "+state.names[0]+" پیشتاز است":"🦇 "+state.names[1]+" پیشتاز است"}
+function updateProgress(tasks){const done=tasks.filter(t=>state.records[t.key]).length,p=tasks.length?Math.round(done/tasks.length*100):0;document.getElementById("progressBar").style.width=p+"%";document.getElementById("progressText").textContent=fa(done)+" از "+fa(tasks.length)+" مأموریت انجام شده · "+fa(p)+"٪"}
+function renderMedals(){document.getElementById("medals").innerHTML=state.names.map((n,i)=>`<div class="history"><b>${i===0?"👑":"🦇"} ${n}</b><br>مأموریت‌های تکمیل‌شده: ${fa(taskCount(i))}<br>نشان فعلی: ${medalFor(taskCount(i))}<br>مدال‌ها در ۱۰، ۲۵، ۵۰ و ۱۰۰ مأموریت باز می‌شوند.</div>`).join("")}
+function renderHistory(){const box=document.getElementById("history");box.innerHTML=state.history.length?"":"هنوز مسابقه‌ای ثبت نشده است.";state.history.slice().reverse().forEach(h=>{const d=document.createElement("div");d.className="history";d.textContent=h;box.appendChild(d)})}
+document.getElementById("boostBtn").onclick=()=>{const a=prompt("قدرت دوبرابر برای کدام قهرمان؟\n۱ حدیث 👑\n۲ محمد 🦇");if(a!=="1"&&a!=="2")return;const p=Number(a)-1;state.boost[p]=(state.boost[p]||0)+1;save();render();toast("قدرت ویژه برای مأموریت بعدی فعال شد!");celebration("قدرت ویژه فعال شد!",state.names[p]+" برای مأموریت بعدی امتیاز دوبرابر دارد!",p===0?"👑":"🦇",p)};
+document.getElementById("finalBtn").onclick=()=>{const s=weekScores();if(new Date().getDay()!==5&&!confirm("امروز جمعه نیست؛ نتیجه فعلی هفته اعلام شود؟"))return;const winner=s[0]===s[1]?null:s[0]>s[1]?0:1;const label=winner===null?"نبرد مساوی شد!":"قهرمان این هفته: "+state.names[winner];state.history.push("🏁 "+label+" | "+fa(s[0])+" به "+fa(s[1])+" امتیاز | "+new Intl.DateTimeFormat("fa-IR-u-ca-persian").format(new Date()));save();renderHistory();celebration(winner===null?"⚔️ نبرد نهایی مساوی شد!":"🏆 "+label,winner===0?"ملکه‌ی نگهبان خانه این هفته پیروز شد!":winner===1?"شوالیه‌ی تاریکی این هفته پیروز شد!":"هر دو قهرمان در کنار هم درخشیدند!",winner===0?"👑":winner===1?"🦇":"⚔️",winner)};
+showDates();render();
+setTimeout(()=>{if(!sessionStorage.getItem("yarFightIntroV3")){sessionStorage.setItem("yarFightIntroV3","1");celebration("ورود قهرمانان!","ملکه‌ی بت‌وومن و شوالیه‌ی بتمن آماده‌ی محافظت از خانه‌اند. نبرد شیرین آغاز می‌شود!","🏡⚔️")}},400);
+</script>
+</body>
+</html>
