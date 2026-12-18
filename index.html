@@ -184,6 +184,56 @@ document.getElementById("boostBtn").onclick=()=>{const a=prompt("قدرت دوب
 document.getElementById("finalBtn").onclick=()=>{const s=weekScores();if(new Date().getDay()!==5&&!confirm("امروز جمعه نیست؛ نتیجه فعلی هفته اعلام شود؟"))return;const winner=s[0]===s[1]?null:s[0]>s[1]?0:1;const label=winner===null?"نبرد مساوی شد!":"قهرمان این هفته: "+state.names[winner];state.history.push("🏁 "+label+" | "+fa(s[0])+" به "+fa(s[1])+" امتیاز | "+new Intl.DateTimeFormat("fa-IR-u-ca-persian").format(new Date()));save();renderHistory();celebration(winner===null?"⚔️ نبرد نهایی مساوی شد!":"🏆 "+label,winner===0?"ملکه‌ی نگهبان خانه این هفته پیروز شد!":winner===1?"شوالیه‌ی تاریکی این هفته پیروز شد!":"هر دو قهرمان در کنار هم درخشیدند!",winner===0?"👑":winner===1?"🦇":"⚔️",winner)};
 showDates();render();
 setTimeout(()=>{if(!sessionStorage.getItem("yarFightIntroV3")){sessionStorage.setItem("yarFightIntroV3","1");celebration("ورود قهرمانان!","ملکه‌ی بت‌وومن و شوالیه‌ی بتمن آماده‌ی محافظت از خانه‌اند. نبرد شیرین آغاز می‌شود!","🏡⚔️")}},400);
+async function startFirebaseSync() {
+  try {
+    const docSnap = await getDoc(sharedRef);
+
+    if (docSnap.exists()) {
+      isRemoteUpdate = true;
+
+      state = docSnap.data().state;
+      localStorage.setItem(STORE, JSON.stringify(state));
+
+      render();
+
+      isRemoteUpdate = false;
+    } else {
+      await setDoc(sharedRef, {
+        state: state,
+        updatedAt: Date.now()
+      });
+    }
+
+    isFirebaseReady = true;
+
+    unsubscribeFirebase = onSnapshot(sharedRef, (snapshot) => {
+      if (!snapshot.exists()) return;
+
+      const remoteState = snapshot.data().state;
+
+      isRemoteUpdate = true;
+
+      state = remoteState;
+      localStorage.setItem(STORE, JSON.stringify(state));
+
+      render();
+
+      isRemoteUpdate = false;
+    });
+
+    console.log("Firebase sync connected!");
+
+  } catch (error) {
+    isRemoteUpdate = false;
+    console.error("Firebase sync error:", error);
+    toast("اتصال به فضای ابری برقرار نشد!");
+  }
+}
+
+startFirebaseSync();
+<link rel="apple-touch-icon" href="./yar-fight-icon.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yar Fight">
 </script>
 </body>
 </html>
